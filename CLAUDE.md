@@ -15,7 +15,7 @@ The project uses a containerized approach where the actual Rails application is 
 
 - `docker-compose.yml`: Main Docker Compose configuration
 - `just-rails-8/`: Contains setup files for the containerized environment
-  - `Dockerfile`: Ruby 4.0 image with Rails 8.1 and dependencies
+  - `Dockerfile`: Ruby 4.1 image with Rails 8.1 and dependencies
   - `setup.sh`: Initializes new Rails app or starts existing one
   - `reset.sh`: Cleans Docker resources and removes untracked files
 

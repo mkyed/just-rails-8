@@ -1,6 +1,6 @@
 # JustRails8
 
-[![Ruby](https://img.shields.io/badge/Ruby-4.0-red.svg)](https://www.ruby-lang.org/)
+[![Ruby](https://img.shields.io/badge/Ruby-4.1-red.svg)](https://www.ruby-lang.org/)
 [![Rails](https://img.shields.io/badge/Rails-8.1-red.svg)](https://rubyonrails.org/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-blue.svg)](https://docs.docker.com/compose/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -20,7 +20,7 @@ Open http://localhost:3008 - done!
 ## Features
 
 - **Zero Configuration** - Just `docker compose up` and start coding
-- **Ruby 4.0 + Rails 8.1** - Latest stable versions
+- **Ruby 4.1 + Rails 8.1** - Latest stable versions
 - **Two Flavors**:
   - **Vanilla**: Minimal Rails 8 with SQLite
   - **Maglev CMS**: Rails 8 with [MaglevCMS 3.1](https://www.maglev.dev/) website builder
@@ -67,7 +67,7 @@ JustRails8 is designed as a starting point for new projects:
 .
 ├── docker-compose.yml      # Docker Compose configuration
 ├── just-rails-8/
-│   ├── Dockerfile          # Ruby 4.0 image with Rails 8.1
+│   ├── Dockerfile          # Ruby 4.1 image with Rails 8.1
 │   ├── setup.sh            # Initializes Rails app on first run
 │   └── reset.sh            # Cleanup script
 └── (Rails app files generated on first run)

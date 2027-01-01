@@ -17,14 +17,14 @@ Dependencies this bootstrapper pins (and the files that pin them):
 
 | Dependency                    | Current pin                       | Pinned in                         |
 |-------------------------------|-----------------------------------|-----------------------------------|
-| Ruby base image               | `ruby:4.0.10-slim`                | `just-rails-8/Dockerfile` line 1  |
-| Rails gem                     | `~> 8.1`                          | `just-rails-8/Dockerfile` line 18 |
+| Ruby base image               | `ruby:4.1.0-slim`                 | `just-rails-8/Dockerfile` line 1  |
+| Rails gem                     | `~> 8.1`                          | `just-rails-8/Dockerfile` line 24 |
 | MaglevCMS                     | `~> 3.1.0`                        | `just-rails-8/setup.sh` line 26   |
 | MaglevCMS HyperUI Kit         | `~> 2.0.0`                        | `just-rails-8/setup.sh` line 27   |
 | Node.js (apt via nodesource)  | `24.x` LTS                        | `just-rails-8/setup.sh` line 20   |
 | Yarn (global npm)             | latest (no pin)                   | `just-rails-8/setup.sh` line 22   |
-| system apt packages           | `sqlite3 libsqlite3-dev libvips libyaml-dev libmsgpack-dev build-essential git-core` | `just-rails-8/Dockerfile` lines 5–12 |
-| rdoc gem path cleanup         | `4.0.0` (Ruby ABI)                | `just-rails-8/Dockerfile` lines 19–21 |
+| system apt packages           | `sqlite3 libsqlite3-dev libvips libyaml-dev libssl-dev libmsgpack-dev build-essential git-core` | `just-rails-8/Dockerfile` lines 5–13 |
+| rdoc gem path cleanup         | `4.1.0` (Ruby ABI)                | `just-rails-8/Dockerfile` lines 19–21 |
 
 Update this table whenever a bump lands (commit message should reference the change).
 
@@ -39,7 +39,7 @@ Run each check command and capture its output. Keep a `versions.md` in the repo 
 | Dependency | Check command |
 |------------|----------------|
 | Rails gem       | `gem search rails --remote --exact` — take highest `X.Y.Z` line |
-| Ruby image tag  | `curl -s 'https://registry.hub.docker.com/v2/repositories/library/ruby/tags/?page_size=25&name=4.0' \| jq -r '.results[].name' \| grep -E '^4\.0\.[0-9]+-slim$' \| sort -V \| tail -1` |
+| Ruby image tag  | `curl -s 'https://registry.hub.docker.com/v2/repositories/library/ruby/tags/?page_size=25&name=4.1' \| jq -r '.results[].name' \| grep -E '^4\.1\.[0-9]+-slim$' \| sort -V \| tail -1` |
 | MaglevCMS       | `gem search maglevcms --remote --exact` |
 | Maglev-HyperUI  | `gem search maglevcms-hyperui-kit --remote --exact` |
 | Node.js 24 LTS  | `curl -s https://nodejs.org/dist/index.json \| jq -r '[.[] \| select(.version \| startswith("v24."))] \| first \| .version'` |
@@ -51,7 +51,7 @@ Compare each "latest" value to the pinned value in the table. If nothing has mov
 
 A minor/patch bump within `~> 8.1` (e.g. `8.1.3` → `8.1.4`) is **auto-eligible**: Rails' pessimistic constraint already resolves it via `bundle install`. No Dockerfile change needed for pure patch-level Rails updates — they ride on the existing `~> 8.1` pin.
 
-A **minor-major bump** (e.g. `8.1` → `8.2`, Ruby `4.0` → `4.1`, Maglev `3.0` → `3.1`) **requires human review** before committing. Continue to Step 3 only to collect evidence; do not edit files in that case.
+A **minor-major bump** (e.g. `8.1` → `8.2`, Ruby `4.1` → `4.2`, Maglev `3.0` → `3.1`) **requires human review** before committing. Continue to Step 3 only to collect evidence; do not edit files in that case.
 
 ### Step 3 — Verify compatibility (maglev only)
 
@@ -153,7 +153,7 @@ Stop and surface to the user (via stdout — the cron log) if:
 - Docker daemon is unreachable (`docker info` fails)
 - `gem search` returns network errors for two consecutive retries
 - `./just-rails-8/test.sh` fails on an **unmodified** state (i.e. HEAD itself is broken) — this signals a rot in base images unrelated to dep bumps
-- MaglevCMS and Rails major versions are out of sync after a bump attempt (Dockerfile line 18 says `~> 8.2` but `maglevcms ~> 3.0.0` resolves to a version that forbids 8.2)
+- MaglevCMS and Rails major versions are out of sync after a bump attempt (Dockerfile line 24 says `~> 8.2` but `maglevcms ~> 3.0.0` resolves to a version that forbids 8.2)
 
 ## Notes for the invoking cron
 
